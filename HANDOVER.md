@@ -1,7 +1,7 @@
 ---
-next_role: REVIEWER
-current_issue: 1
-current_pr: 30
+next_role: WORKER
+current_issue: 12
+current_pr: null
 integration_branch: agents/notebook-evaluation
 issues: [1, 12]
 ---
@@ -13,15 +13,16 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 
 ## Done
 
-- (nothing yet — relay initialized)
+- Issue #1: PR #30 merged; `code.ipynb` runs end to end on the `src/` APIs.
 
 ## In progress
 
-- Issue #1: PR #30 (`issue-1-notebook-rerun`) awaits review.
+- (nothing)
 
 ## Next step
 
-- Review PR #30 as `REVIEWER`.
+- Implement #12 as `WORKER`: evaluation and visualization in `code.ipynb`, then replace the README's
+  unsupported "80% top-5" claim with measured numbers.
 
 ## Open questions / decisions taken
 

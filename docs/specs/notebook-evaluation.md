@@ -7,3 +7,9 @@ Branch `agents/notebook-evaluation` starts at 0776a19. Implement #1, then #12. R
 - #1 clean the notebook before executing. No app writes, interactive downloads or legacy cells. Run with the project environment and a generous cell timeout. Verify monotone execution counts and no errors. Use the existing stopwords, punkt and punkt_tab setup.
 - #12 restore top-five analogy metrics with coverage, OOV count, sanity checks and a plot of at most 3,000 vectors. Use measured outputs in README. Do not assume the former 80% claim.
 - Run uv run ruff check . and uv run pytest -q. Check the real full execution with uv run --with jupyter jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1800 --inplace code.ipynb. Do not report synthetic smoke tests as full execution. Avoid raw review dumps or sensitive output in the notebook.
+
+## Learnings
+
+- `code.ipynb` calls `src.train.train_word2vec(DATA_PATH, workers=1)`; a full run takes about 3 minutes on the Raspberry Pi 5 and repeats with identical outputs. The trained `model` stays available for later cells.
+- `Exception ignored in: ...our_dot_float` lines during training are a gensim 4.4 quirk (`sdot` declared `except -1`), explained in the notebook and accepted in review; do not suppress them.
+- `tests/test_notebook.py` checks the committed notebook statically (execution counts, error outputs, valid Python per cell). CI never executes the notebook, so run it in full before committing.
