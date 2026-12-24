@@ -42,6 +42,11 @@ This project uses [uv](https://docs.astral.sh/uv/) for dependency management.
    ```bash
    uv run python scripts/download_data.py   # fetches MovieReview.csv
    ```
+   If the release asset is unavailable (HTTP 404), recover the file from the history of a full
+   (non-shallow) clone instead:
+   ```bash
+   git cat-file blob bca81ba7e3b22ef1a149537b30233c11da366c24 > MovieReview.csv
+   ```
 4. **Download the required NLTK data (non-interactive):**
    ```bash
    uv run python -c "import nltk; nltk.download('stopwords'); nltk.download('punkt'); nltk.download('punkt_tab')"
