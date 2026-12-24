@@ -31,3 +31,5 @@ nltk_data/
 # OS files
 .DS_Store
 Thumbs.db
+
+/MovieReview.csv
