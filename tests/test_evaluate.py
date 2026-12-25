@@ -34,17 +34,23 @@ def _questions(tmp_path: Path, *lines: str) -> Path:
 
 
 def test_scores_top_n_and_counts_oov(tmp_path):
-    """OOV questions are skipped and counted; capitalised words still match."""
-    path = _questions(tmp_path, "Man Woman King Queen", "man woman king emperor")
+    """OOV questions are skipped and counted, malformed lines ignored, capitalised words match."""
+    path = _questions(
+        tmp_path,
+        "Man Woman King Queen",
+        "man woman king throne",
+        "man woman king emperor",
+        "man woman king",
+    )
 
     result = evaluate_analogies(_vectors(), path, topn=2)
 
     assert result == {
-        "total": 2,
-        "covered": 1,
+        "total": 3,
+        "covered": 2,
         "oov": 1,
-        "coverage": 0.5,
-        "top1_accuracy": 0.0,
+        "coverage": 2 / 3,
+        "top1_accuracy": 0.5,
         "topn_accuracy": 1.0,
     }
 
