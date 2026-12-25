@@ -1,7 +1,7 @@
 ---
-next_role: REVIEWER
-current_issue: 12
-current_pr: 31
+next_role: DONE
+current_issue: null
+current_pr: null
 integration_branch: agents/notebook-evaluation
 issues: [1, 12]
 ---
@@ -14,19 +14,20 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 ## Done
 
 - Issue #1: PR #30 merged; `code.ipynb` runs end to end on the `src/` APIs.
+- Issue #12: PR #31 merged; the notebook measures analogy accuracy and plots the embeddings, the README cites the numbers.
 
 ## In progress
 
-- Issue #12: PR #31 (branch `issue-12-evaluation`) is open and CI passes.
+- Nothing.
 
 ## Next step
 
-- Review PR #31 as `REVIEWER`.
+- All issues of this run are merged. The combined PR from `agents/notebook-evaluation` to `main` needs a separate
+  review; #29 stays open until then.
 
 ## Open questions / decisions taken
 
-- Assumption to check in review: "top-five analogy metrics" means gensim's `questions-words.txt`,
-  not the former five hand-picked analogies. Settled decisions: `docs/decisions.md`.
+- None open. Settled decisions: `docs/decisions.md`.
 
 ## Known pitfalls
 
