@@ -11,8 +11,10 @@ A hosted demo link will be added here once the app is deployed.
 
 ## Core Functionality
 
-* **Semantic Similarity**: Users can input a word to retrieve a ranked list of the 10 most semantically similar words, calculated using cosine similarity on their vector representations.
-* **Vector-based Analogies**: The application supports word arithmetic to explore analogies (e.g., `king - man + woman`). On this 25,000-review corpus the embeddings reach roughly 80% top-5 accuracy on a small curated analogy set — see the evaluation section of `code.ipynb` for the reproducible numbers and a t-SNE visualization.
+* **Semantic Similarity**: Users can input a word to retrieve a ranked list of the 10 most semantically similar words, calculated using cosine similarity on their vector representations. Neighbours of common review words are plausible (`terrible` → `horrible`, `awful`, `dreadful`), but antonyms used in the same contexts show up too (`good` → `bad`).
+* **Vector-based Analogies**: The application supports word arithmetic to explore analogies (e.g., `king - man + woman`). Treat the answers as exploratory: on the standard `questions-words.txt` set the embeddings reach 23.0% top-5 accuracy (11.7% top-1) on the 9,768 of 19,544 questions (50.0%) whose words are all in the vocabulary, and for `king - man + woman` the word `queen` is not among the top five.
+
+The evidence is in `code.ipynb`: sanity checks (section 4), analogy accuracy with coverage and out-of-vocabulary count (section 5) and a t-SNE plot of the 1,000 most frequent words (section 6).
 
 ## Technical Stack
 
@@ -41,6 +43,11 @@ This project uses [uv](https://docs.astral.sh/uv/) for dependency management.
 3. **Download the dataset** (hosted as a GitHub release asset):
    ```bash
    uv run python scripts/download_data.py   # fetches MovieReview.csv
+   ```
+   If the release asset is unavailable (HTTP 404), recover the file from the history of a full
+   (non-shallow) clone instead:
+   ```bash
+   git cat-file blob bca81ba7e3b22ef1a149537b30233c11da366c24 > MovieReview.csv
    ```
 4. **Download the required NLTK data (non-interactive):**
    ```bash
