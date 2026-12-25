@@ -1,7 +1,7 @@
 ---
-next_role: WORKER
+next_role: REVIEWER
 current_issue: 12
-current_pr: null
+current_pr: 31
 integration_branch: agents/notebook-evaluation
 issues: [1, 12]
 ---
@@ -17,16 +17,16 @@ Updated after every completed Worker and Reviewer session. Keep it short: settle
 
 ## In progress
 
-- (nothing)
+- Issue #12: PR #31 (branch `issue-12-evaluation`) is open and CI passes.
 
 ## Next step
 
-- Implement #12 as `WORKER`: evaluation and visualization in `code.ipynb`, then replace the README's
-  unsupported "80% top-5" claim with measured numbers.
+- Review PR #31 as `REVIEWER`.
 
 ## Open questions / decisions taken
 
-- No open questions. Settled decisions: `docs/decisions.md`.
+- Assumption to check in review: "top-five analogy metrics" means gensim's `questions-words.txt`,
+  not the former five hand-picked analogies. Settled decisions: `docs/decisions.md`.
 
 ## Known pitfalls
 
